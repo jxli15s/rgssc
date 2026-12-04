@@ -70,9 +70,9 @@ Every function has a help text; for example, `help rgssc.hartree_fock`.
 
 **Two-band model.** For each spin and valley τ = ±1, with π = τk<sub>x</sub> + ik<sub>y</sub>:
 
-$$
-h_\tau(\mathbf k) = r_N^{-1}\left[H_{\rm ch} + H_{\rm s} + H_{\rm tr}\right] + U_{\rm ext}\, g(\mathbf k)\,\sigma_z .
-$$
+```math
+h_\tau(\mathbf{k}) = r_N^{-1}\left[H_\mathrm{ch} + H_\mathrm{s} + H_\mathrm{tr}\right] + U_\mathrm{ext}\, g(\mathbf{k})\,\sigma_z
+```
 
 - H<sub>ch</sub> is the chiral term ∝ π<sup>N</sup>.
 - H<sub>s</sub> contains the γ<sub>4</sub> and δ terms.
@@ -105,10 +105,10 @@ The exact expressions are in `two_band_hamiltonian.m` and
 `shift_conductivity` splits the Hartree–Fock Hamiltonian into four 2 × 2
 flavour blocks. For each block it evaluates
 
-$$
-\sigma^{abc}(\omega) = \frac{\pi e^3}{\hbar^2}\int\!\frac{d^2k}{(2\pi)^2}\sum_{n\neq m} f_{nm}\,
-{\rm Im}\!\left[r^b_{mn} r^c_{nm;a}\right]\delta(\omega_{mn}-\omega).
-$$
+```math
+\sigma^{abc}(\omega) = \frac{\pi e^3}{\hbar^2}\int\frac{d^2k}{(2\pi)^2}\sum_{n\neq m} f_{nm}\,
+\mathrm{Im}\left[r^b_{mn}\, r^c_{nm;a}\right]\delta(\omega_{mn}-\omega)
+```
 
 - r<sup>c</sup><sub>nm;a</sub> is the generalized derivative.
 - The δ function is replaced by a Lorentzian with half-width ħη = 0.1 meV.
