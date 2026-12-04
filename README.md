@@ -152,7 +152,7 @@ grid.
 | Result | Settings |
 | --- | --- |
 | U<sub>ext</sub> scan, phase diagram and spectra (Fig. 2) | 2001 × 2001 mesh, U<sub>ext</sub> = 0–30 meV; seeds `"LAF"` and `"QVH"` at each U<sub>ext</sub>, keeping the lower `Etot` |
-| Shift-current spectra and analysis (Fig. 3) | `nk = 501`, `kmax = 0.15`, `eta = 1e-4` |
+| Shift-current spectra and analysis (Fig. 3) | `nk = 2001`, `kmax = 0.15`, `eta = 1e-4` |
 
 **Mesh size.**
 

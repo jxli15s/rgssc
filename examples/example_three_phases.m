@@ -13,7 +13,7 @@
 addpath(fileparts(fileparts(mfilename('fullpath'))));
 
 phases = struct('name', {'LAF', 'FIM', 'QVH'}, 'U', {0, 10, 15}, 'seed', {"LAF", "LAF", "QVH"});
-nk = 201;                                % paper: 501 (Fig. 3), 2001 (Fig. 2)
+nk = 201;                                % paper: 2001 (Figs. 2 and 3)
 Eph = linspace(0, 0.05, 1000);           % photon energy (eV)
 
 figure('Name', 'Spin-resolved shift conductivity');

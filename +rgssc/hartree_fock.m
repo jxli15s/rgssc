@@ -17,9 +17,8 @@ function res = hartree_fock(opts)
 %   The density is mixed linearly (rho_in = mix*rho_new + (1-mix)*rho_old) and the
 %   Fock+Hartree+VI self-energy is C3-symmetrized on the mesh (fix_c3 = true).
 %
-%   Name-value options (defaults are the values used in the paper, except nk and
-%   kmax: the paper used nk = 501, kmax = 0.150 for Fig. 3 and a 2001 x 2001 mesh
-%   for the U_ext scan of Fig. 2)
+%   Name-value options (defaults are the values used in the paper, except nk:
+%   the paper used a 2001 x 2001 mesh, with kmax = 0.150 for Fig. 3)
 %     U_ext      (0)       interlayer potential between the outermost layers (meV)
 %     Seed       ("LAF")   initial order: "LAF", "QVH", "QAH" or "none"
 %     SeedMass   (5)       amplitude of the seed mass (meV)
