@@ -85,6 +85,19 @@ The exact expressions are in `two_band_hamiltonian.m` and
 γ<sub>1</sub> = 435, γ<sub>2</sub> = −18.5, γ<sub>3</sub> = −322,
 γ<sub>4</sub> = −67.5 and δ = −0.147 meV.
 
+**Relation to the Methods.** By default the code uses the form of the model
+with which the paper's Hartree–Fock and shift-current results were computed:
+
+- Trigonal warping is kept to first order in γ<sub>3</sub>.
+- In g(**k**) the layer sum runs to n = N − 2. The omitted n = N − 1 term is about 0.2% of U<sub>ext</sub>/2 at the band edge.
+
+The option `SecondOrderGamma3=true` (N = 5 only) adds the three
+second-order γ<sub>3</sub> terms of Methods Eq. (6). It is accepted by
+`two_band_hamiltonian`, `interlayer_potential` (together with the valley index
+`Tau`) and `hartree_fock`. On a 201 × 201 mesh these terms shift the
+σ<sub>y,yy</sub> resonances by less than 0.05 meV and change the peak heights
+by 2–7%.
+
 **Hartree–Fock.**
 
 - Interaction:
@@ -177,7 +190,8 @@ and sharpen them.
 ## Validation
 
 - `tests/run_tests.m` checks the following:
-  - Hermiticity and the time-reversal, mirror M<sub>x</sub> and C<sub>3</sub> symmetries of the model.
+  - Hermiticity and the time-reversal, mirror M<sub>x</sub> and C<sub>3</sub> symmetries of the model, with and without the second-order γ<sub>3</sub> terms.
+  - Agreement of `SecondOrderGamma3=true` with Methods Eqs. (5)–(6), written out independently.
   - The LAF and QVH Hartree–Fock ground states.
   - The vanishing charge shift current of the LAF state and the spin degeneracy of the QVH state.
   - Regression values.

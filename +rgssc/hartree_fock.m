@@ -35,6 +35,9 @@ function res = hartree_fock(opts)
 %     max_iter   (500)     maximum number of iterations
 %     ne         (0)       carrier density (cm^-2), 0 = charge neutrality
 %     fix_c3     (true)    C3-symmetrize the self-energy
+%     SecondOrderGamma3 (false)  include the second-order gamma3 terms of Methods
+%                          Eq. (6) in H0 and HU (N = 5 only); the paper's
+%                          results were computed without them (false)
 %     verbose    (true)    print the iteration history
 %
 %   Output struct res:
@@ -70,6 +73,7 @@ function res = hartree_fock(opts)
         opts.max_iter (1,1) double = 500
         opts.ne (1,1) double = 0
         opts.fix_c3 (1,1) logical = true
+        opts.SecondOrderGamma3 (1,1) logical = false
         opts.verbose (1,1) logical = true
     end
 
@@ -83,13 +87,13 @@ function res = hartree_fock(opts)
     C = rgssc.coulomb_dual_gate(mesh, N, opts.epsilon, opts.d_gate_cm, opts.d_layer_cm, opts.ke);
 
     if opts.verbose
-        fprintf('[rgssc.hartree_fock] N=%d nk=%d kmax=%.4g (1/a) eps=%.4g d_gate=%.4g nm alpha_VI=%.4g U_ext=%.4g meV seed=%s\n', ...
-            N, nk, opts.kmax, opts.epsilon, opts.d_gate_cm*1e7, opts.alpha_VI, opts.U_ext, opts.Seed);
+        fprintf('[rgssc.hartree_fock] N=%d nk=%d kmax=%.4g (1/a) eps=%.4g d_gate=%.4g nm alpha_VI=%.4g U_ext=%.4g meV seed=%s 2nd-order gamma3=%d\n', ...
+            N, nk, opts.kmax, opts.epsilon, opts.d_gate_cm*1e7, opts.alpha_VI, opts.U_ext, opts.Seed, opts.SecondOrderGamma3);
     end
 
     % ---- one-body Hamiltonian ----
-    H0 = build_H0(mesh, swm);
-    HU = build_HU(mesh, swm);
+    H0 = build_H0(mesh, swm, opts.SecondOrderGamma3);
+    HU = build_HU(mesh, swm, opts.SecondOrderGamma3);
     Hn = H0 + opts.U_ext * HU;
 
     % ---- seed density from H_n + seed potential ----
@@ -191,10 +195,10 @@ function C3op = c3_operator(ops, N)
     end
 end
 
-function H0 = build_H0(mesh, swm)
+function H0 = build_H0(mesh, swm, so2)
     nk = mesh.nk;
-    hK = rgssc.two_band_hamiltonian(mesh.kx, mesh.ky, +1, swm);
-    hKp = rgssc.two_band_hamiltonian(mesh.kx, mesh.ky, -1, swm);
+    hK = rgssc.two_band_hamiltonian(mesh.kx, mesh.ky, +1, swm, SecondOrderGamma3=so2);
+    hKp = rgssc.two_band_hamiltonian(mesh.kx, mesh.ky, -1, swm, SecondOrderGamma3=so2);
     H0 = complex(zeros(nk, nk, 8, 8));
     for s = 0:1
         iK = 4*s + (1:2);
@@ -204,13 +208,17 @@ function H0 = build_H0(mesh, swm)
     end
 end
 
-function HU = build_HU(mesh, swm)
+function HU = build_HU(mesh, swm, so2)
+% flavour f = 2s + v (s = spin, v = 0 for K and 1 for K'); g is valley
+% dependent only through the second-order gamma3 term
     nk = mesh.nk;
-    g = rgssc.interlayer_potential(mesh.kx, mesh.ky, swm);
+    g = {rgssc.interlayer_potential(mesh.kx, mesh.ky, swm, Tau=+1, SecondOrderGamma3=so2), ...
+         rgssc.interlayer_potential(mesh.kx, mesh.ky, swm, Tau=-1, SecondOrderGamma3=so2)};
     HU = zeros(nk, nk, 8, 8);
     for f = 0:3
-        HU(:,:,2*f+1,2*f+1) = g;
-        HU(:,:,2*f+2,2*f+2) = -g;
+        v = mod(f, 2);
+        HU(:,:,2*f+1,2*f+1) = g{v+1};
+        HU(:,:,2*f+2,2*f+2) = -g{v+1};
     end
 end
 
