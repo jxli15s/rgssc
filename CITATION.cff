@@ -27,7 +27,7 @@ keywords:
   - shift current
   - spin photocurrent
   - nonlinear optics
-# repository-code: https://github.com/<owner>/<repo>   (fill in after the repository is created)
+repository-code: "https://github.com/jxli15s/rgssc"
 preferred-citation:
   type: article
   title: "Spin Shift Currents in Correlated Rhombohedral Graphene"
