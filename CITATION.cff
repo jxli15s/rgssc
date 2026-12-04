@@ -9,18 +9,6 @@ authors:
   - family-names: Li
     given-names: Jiangxu
     affiliation: "Department of Physics, University of Texas at Dallas"
-  - family-names: Pai
-    given-names: Praveen
-    affiliation: "Department of Physics, University of Texas at Dallas"
-  - family-names: Yoon
-    given-names: Chiho
-    affiliation: "Department of Physics, University of Texas at Dallas"
-  - family-names: Xia
-    given-names: Fengnian
-    affiliation: "Department of Electrical Engineering, Yale University"
-  - family-names: Zhang
-    given-names: Fan
-    affiliation: "Department of Physics, University of Texas at Dallas"
 keywords:
   - rhombohedral graphene
   - Hartree-Fock
