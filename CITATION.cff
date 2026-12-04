@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper listed under preferred-citation."
+title: "rgssc: spin shift currents in correlated rhombohedral graphene"
+type: software
+version: 1.0.0
+date-released: 2026-12-03
+license: MIT
+authors:
+  - family-names: Li
+    given-names: Jiangxu
+    affiliation: "Department of Physics, University of Texas at Dallas"
+  - family-names: Pai
+    given-names: Praveen
+    affiliation: "Department of Physics, University of Texas at Dallas"
+  - family-names: Yoon
+    given-names: Chiho
+    affiliation: "Department of Physics, University of Texas at Dallas"
+  - family-names: Xia
+    given-names: Fengnian
+    affiliation: "Department of Electrical Engineering, Yale University"
+  - family-names: Zhang
+    given-names: Fan
+    affiliation: "Department of Physics, University of Texas at Dallas"
+keywords:
+  - rhombohedral graphene
+  - Hartree-Fock
+  - shift current
+  - spin photocurrent
+  - nonlinear optics
+# repository-code: https://github.com/<owner>/<repo>   (fill in after the repository is created)
+preferred-citation:
+  type: article
+  title: "Spin Shift Currents in Correlated Rhombohedral Graphene"
+  year: 2026
+  status: preprint
+  authors:
+    - family-names: Li
+      given-names: Jiangxu
+    - family-names: Pai
+      given-names: Praveen
+    - family-names: Yoon
+      given-names: Chiho
+    - family-names: Xia
+      given-names: Fengnian
+    - family-names: Zhang
+      given-names: Fan
